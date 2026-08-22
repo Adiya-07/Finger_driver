@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finger Runner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ===== Left column: game canvas ===== -->
+    <section class="game-column">
+      <h1 class="title">🏎️ Finger Runner</h1>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="420" height="640"></canvas>
+
+        <!-- Start screen overlay -->
+        <div id="startScreen" class="overlay">
+          <h2>Finger Runner</h2>
+          <p>Move your <b>index finger</b> left / center / right to steer.<br />
+             Show your <b>open whole hand</b> to pause / resume.<br />
+             Show <b>both hands</b> (Illuminati / triangle) to restart.<br />
+             Or use Arrow Keys / A &amp; D (Space to pause).</p>
+          <button id="startBtn" class="btn primary">Start Game</button>
+        </div>
+
+        <!-- Game over screen overlay -->
+        <div id="gameOverScreen" class="overlay hidden">
+          <h2>GAME OVER</h2>
+          <p>Score: <span id="finalScore">0</span></p>
+          <p>Best Score: <span id="bestScore">0</span></p>
+          <button id="restartBtn" class="btn primary">Restart</button>
+        </div>
+
+        <!-- Paused screen overlay -->
+        <div id="pauseScreen" class="overlay hidden">
+          <h2>PAUSED</h2>
+          <p>Press Space or the Pause button to resume.</p>
+        </div>
+      </div>
+
+      <!-- Control buttons -->
+      <div class="controls">
+        <button id="pauseBtn" class="btn">Pause</button>
+        <button id="restartBtn2" class="btn">Restart</button>
+      </div>
+    </section>
+
+    <!-- ===== Right column: webcam + stats ===== -->
+    <aside class="side-column">
+      <h2>Webcam</h2>
+
+      <!-- Webcam feed with hand overlay drawn on top -->
+      <div class="cam-wrap">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="overlayCanvas" width="320" height="240"></canvas>
+      </div>
+
+      <!-- Hand tracking status -->
+      <div class="status-box">
+        <div id="handStatus" class="status no-hand">NO HAND DETECTED</div>
+        <div id="laneStatus" class="lane">Lane: —</div>
+      </div>
+
+      <!-- Game stats -->
+      <div class="stats">
+        <div class="stat"><span>Score</span><b id="score">0</b></div>
+        <div class="stat"><span>Best</span><b id="best">0</b></div>
+        <div class="stat"><span>Speed</span><b id="speed">1.0x</b></div>
+        <div class="stat"><span>Lane</span><b id="laneInfo">CENTER</b></div>
+      </div>
+
+      <p class="hint">
+        Hand: <b>index finger</b> steers · <b>open hand</b> pauses · <b>both hands</b> restarts.<br />
+        Keyboard: <kbd>←</kbd>/<kbd>A</kbd> left ·
+        <kbd>→</kbd>/<kbd>D</kbd> right ·
+        <kbd>Space</kbd> pause
+      </p>
+    </aside>
+  </div>
+
+  <!-- MediaPipe Tasks Vision (Hand Landmarker).
+       The bundle is an ES module, so it must be loaded with type="module"
+       and its globals exposed on window for script.js to use. -->
+  <script type="module">
+    import { HandLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.8/vision_bundle.mjs";
+    window.HandLandmarker = HandLandmarker;
+    window.FilesetResolver = FilesetResolver;
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
